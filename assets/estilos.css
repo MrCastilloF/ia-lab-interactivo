@@ -1,0 +1,126 @@
+:root{
+  --bg:#070b16; --bg2:#0b1224; --panel:#0e1730; --panel2:#111c3a; --line:#22315e;
+  --ink:#e8eefc; --muted:#9fb0d8; --dim:#6f82ad;
+  --vio:#7c5cff; --sky:#38bdf8; --grn:#34d399; --amb:#f59e0b; --pnk:#f472b6; --cyn:#22d3ee;
+  --r:16px; --shadow:0 18px 50px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+a{color:var(--sky);text-decoration:none}
+a:hover{text-decoration:underline}
+code,.mono{font-family:Consolas,"Cascadia Code","Courier New",monospace}
+
+/* ── Hero ─────────────────────────────────────────────────────────────── */
+.hero{position:relative;overflow:hidden;padding:56px 20px 40px;text-align:center;
+  background:radial-gradient(900px 480px at 20% -10%,rgba(124,92,255,.35),transparent 60%),
+             radial-gradient(800px 460px at 85% -20%,rgba(56,189,248,.28),transparent 60%),
+             linear-gradient(180deg,var(--bg2),var(--bg))}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(124,92,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(124,92,255,.10) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:radial-gradient(70% 90% at 50% 0%,#000 30%,transparent 80%)}
+.badge{display:inline-block;padding:5px 14px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(124,92,255,.14);color:#c9bfff;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+.hero h1{margin:16px 0 8px;font-size:clamp(34px,6vw,58px);line-height:1.08;letter-spacing:-.02em}
+.hero h1 .grad{background:linear-gradient(92deg,var(--vio),var(--sky) 55%,var(--grn));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:760px;margin:0 auto;color:var(--muted);font-size:17px}
+.hero .cta{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.btn{display:inline-block;padding:12px 22px;border-radius:12px;font-weight:650;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);transition:.15s}
+.btn:hover{text-decoration:none;transform:translateY(-1px);border-color:var(--vio)}
+.btn.primary{background:linear-gradient(92deg,var(--vio),#5b8cff);border:none;color:#fff;box-shadow:0 10px 26px rgba(124,92,255,.4)}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px;position:relative;z-index:1}
+.stat{background:rgba(14,23,48,.75);border:1px solid var(--line);border-radius:14px;padding:10px 18px;min-width:130px}
+.stat b{display:block;font-size:22px}
+.stat span{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+
+/* ── Nav ──────────────────────────────────────────────────────────────── */
+nav.tabs{position:sticky;top:0;z-index:20;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+  padding:10px 12px;background:rgba(7,11,22,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.tabs button{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--muted);
+  padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;transition:.15s}
+nav.tabs button:hover{color:var(--ink);border-color:var(--vio)}
+nav.tabs button.active{background:linear-gradient(92deg,var(--vio),#5b8cff);color:#fff;border-color:transparent}
+
+main{max-width:1180px;margin:0 auto;padding:28px 18px 60px}
+section.view{display:none;animation:fade .3s ease}
+section.view.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2.sec{font-size:28px;margin:6px 0 6px}
+.sub{color:var(--muted);max-width:820px;margin:0 0 22px}
+
+/* ── Tarjetas de conceptos ────────────────────────────────────────────── */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+.filters button{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--muted);
+  padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:600}
+.filters button.active{background:var(--vio);color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:var(--r);padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--c,var(--vio))}
+.card h3{margin:8px 0 8px;font-size:19px}
+.card p{color:var(--muted);font-size:14.5px;margin:0 0 12px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.pill{font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
+.pill.etapa{background:rgba(56,189,248,.12);color:#9fd9fc}
+.pill.nivel{background:rgba(245,158,11,.14);color:#fcd9a0}
+.card pre{background:#060a15;border:1px solid var(--line);border-radius:10px;padding:12px;
+  font-size:12.5px;overflow:auto;color:#b9f4d8;margin:0 0 12px;white-space:pre-wrap}
+.card .ruta{font-size:13px;color:var(--dim)}
+.card .ruta b{color:var(--sky)}
+.card .lab-link{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:650}
+
+/* ── Mapa de conceptos (SVG) ──────────────────────────────────────────── */
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+.mapwrap{position:relative}
+svg.map{width:100%;height:auto;display:block}
+.node{cursor:pointer}
+.node rect{transition:.15s}
+.node:hover rect,.node:focus rect{stroke:#fff;stroke-width:2}
+.edge{stroke:#3b4f8a;stroke-width:1.6;fill:none}
+.edge.hl{stroke:#ffd166;stroke-width:3}
+.map-detail{margin-top:16px;border-top:1px dashed var(--line);padding-top:16px}
+.map-detail h3{margin:0 0 6px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--dim);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* ── Flujos ───────────────────────────────────────────────────────────── */
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:8px 0 6px}
+.step{flex:1 1 150px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:150px}
+.step b{display:block;margin-bottom:4px;font-size:15px}
+.step span{color:var(--muted);font-size:13px}
+.arrow{align-self:center;padding:0 6px;color:var(--vio);font-size:22px;font-weight:800}
+.flow-note{color:var(--dim);font-size:13px;margin-top:8px}
+
+/* ── Laboratorios ─────────────────────────────────────────────────────── */
+.lab{max-width:860px}
+.lab textarea{width:100%;min-height:110px;resize:vertical;background:#060a15;color:var(--ink);
+  border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15px;font-family:inherit}
+.lab textarea:focus{outline:2px solid var(--vio);outline-offset:1px}
+.lab .out{margin-top:14px;background:#060a15;border:1px solid var(--line);border-radius:12px;padding:16px;min-height:70px}
+.lab .out h4{margin:0 0 8px;color:var(--grn)}
+.meter{height:10px;background:#0a1122;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--vio),var(--sky));transition:width .4s}
+.kv{display:flex;gap:22px;flex-wrap:wrap;margin-top:6px}
+.kv div b{display:block;font-size:24px;color:#fff}
+.kv div span{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.hits{list-style:none;padding:0;margin:10px 0 0}
+.hits li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:var(--panel)}
+.hits .score{color:var(--amb);font-weight:700}
+.tokenvis span{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:8px;
+  padding:2px 8px;margin:2px;font-size:13.5px}
+.tokenvis span.env{background:rgba(124,92,255,.22);border-color:var(--vio)}
+
+/* ── Ejemplos / docs ──────────────────────────────────────────────────── */
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:18px 0}
+.level{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:linear-gradient(180deg,var(--panel2),var(--panel))}
+.level h3{margin:4px 0 8px}
+.level p{color:var(--muted);font-size:14px}
+table.docs{width:100%;border-collapse:collapse;margin-top:8px}
+table.docs th,table.docs td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;font-size:14.5px}
+table.docs th{color:var(--dim);text-transform:uppercase;font-size:12px;letter-spacing:.06em}
+footer{border-top:1px solid var(--line);padding:26px 18px;text-align:center;color:var(--dim);font-size:13.5px}
+@media (max-width:640px){.arrow{transform:rotate(90deg);width:100%;text-align:center;padding:2px 0}.flow{flex-direction:column}}

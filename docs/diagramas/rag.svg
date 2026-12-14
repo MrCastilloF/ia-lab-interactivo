@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 340" font-family="Segoe UI,Arial,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c5cff"/></marker>
+    <style>.box{fill:#111c3a;stroke:#22315e;stroke-width:1.5}.off{stroke:#f59e0b}.on{stroke:#38bdf8}.t{fill:#e8eefc;font-size:15px;font-weight:700}.s{fill:#9fb0d8;font-size:11.5px}.cap{fill:#6f82ad;font-size:12px;letter-spacing:.08em}</style>
+  </defs>
+  <rect width="980" height="340" fill="#0b1224" rx="14"/>
+  <text x="490" y="36" text-anchor="middle" fill="#e8eefc" font-size="19" font-weight="800">RAG · Retrieval-Augmented Generation</text>
+
+  <text x="30" y="78" class="cap">FASE OFFLINE · INDEXAR (una vez)</text>
+  <g><rect class="box off" x="30" y="92" width="170" height="64" rx="12"/><text class="t" x="115" y="120" text-anchor="middle">📄 Documentos</text><text class="s" x="115" y="140" text-anchor="middle">PDF · MD · Web</text></g>
+  <line x1="200" y1="124" x2="240" y2="124" stroke="#7c5cff" stroke-width="2.5" marker-end="url(#arr)"/>
+  <g><rect class="box off" x="244" y="92" width="170" height="64" rx="12"/><text class="t" x="329" y="120" text-anchor="middle">✂️ Chunking</text><text class="s" x="329" y="140" text-anchor="middle">300–800 tok + solape</text></g>
+  <line x1="414" y1="124" x2="454" y2="124" stroke="#7c5cff" stroke-width="2.5" marker-end="url(#arr)"/>
+  <g><rect class="box off" x="458" y="92" width="180" height="64" rx="12"/><text class="t" x="548" y="120" text-anchor="middle">🔢 Embeddings</text><text class="s" x="548" y="140" text-anchor="middle">modelo de vectores</text></g>
+  <line x1="638" y1="124" x2="678" y2="124" stroke="#7c5cff" stroke-width="2.5" marker-end="url(#arr)"/>
+  <g><rect class="box on" x="682" y="92" width="200" height="64" rx="12"/><text class="t" x="782" y="120" text-anchor="middle">🗄️ Índice vectorial</text><text class="s" x="782" y="140" text-anchor="middle">vectores + metadatos</text></g>
+
+  <text x="30" y="206" class="cap">FASE ONLINE · CONSULTAR (cada pregunta)</text>
+  <g><rect class="box on" x="30" y="220" width="200" height="64" rx="12"/><text class="t" x="130" y="248" text-anchor="middle">❓ Pregunta</text><text class="s" x="130" y="268" text-anchor="middle">se vectoriza igual</text></g>
+  <line x1="230" y1="252" x2="330" y2="252" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr)"/>
+  <g><rect class="box on" x="334" y="220" width="200" height="64" rx="12"/><text class="t" x="434" y="248" text-anchor="middle">🔍 Top-k vecinos</text><text class="s" x="434" y="268" text-anchor="middle">similitud coseno</text></g>
+  <line x1="534" y1="252" x2="580" y2="252" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr)"/>
+  <g><rect class="box" x="584" y="220" width="180" height="64" rx="12"/><text class="t" x="674" y="248" text-anchor="middle">🧠 LLM + contexto</text><text class="s" x="674" y="268" text-anchor="middle">responde con citas</text></g>
+  <line x1="764" y1="252" x2="810" y2="252" stroke="#34d399" stroke-width="2.5" marker-end="url(#arr)"/>
+  <g><rect class="box" x="814" y="220" width="140" height="64" rx="12"/><text class="t" x="884" y="248" text-anchor="middle">✅ Respuesta</text><text class="s" x="884" y="268" text-anchor="middle">con fuentes [1][2]</text></g>
+
+  <path d="M782,156 L782,196 L434,196 L434,216" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="615" y="192" text-anchor="middle" class="s">consulta el índice</text>
+  <text x="490" y="320" text-anchor="middle" class="s">La calidad depende del chunking y la recuperación tanto como del modelo · Verifica siempre con evaluación</text>
+</svg>

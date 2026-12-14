@@ -1,0 +1,17 @@
+# Claves y entorno — jamás subir al repo
+.env
+.env.*
+!.env.example
+*.local
+
+# Dependencias y artefactos (los ejemplos corren sin install; por si añades tooling)
+node_modules/
+dist/
+build/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA Lab Interactivo — Domina la IA visualmente</title>
+<meta name="description" content="Laboratorio visual autocontenido para aprender LLM, tokens, embeddings, RAG, agentes, A2A y MCP. Sin backend, sin claves, listo para GitHub Pages.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+<link rel="stylesheet" href="assets/estilos.css">
+</head>
+<body>
+
+<header class="hero">
+  <span class="badge">Sin backend · Sin claves API · 100% en tu navegador</span>
+  <h1>Domina la IA, <span class="grad">visual y rápido</span></h1>
+  <p>LLMs, tokens, embeddings, búsqueda vectorial, RAG, fine-tuning, agentes, A2A y MCP explicados con
+     diagramas, un mapa interactivo y laboratorios que funcionan sin ninguna API externa.</p>
+  <div class="cta">
+    <a class="btn primary" href="#mapa" data-goto="mapa">🗺️ Explorar el mapa</a>
+    <a class="btn" href="#laboratorios" data-goto="laboratorios">🧪 Laboratorios</a>
+    <a class="btn" href="#conceptos" data-goto="conceptos">📚 Conceptos</a>
+    <a class="btn" href="#ejemplos" data-goto="ejemplos">💻 Ejemplos TS</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>14</b><span>Conceptos clave</span></div>
+    <div class="stat"><b>3</b><span>Laboratorios</span></div>
+    <div class="stat"><b>9</b><span>Ejemplos TS</span></div>
+    <div class="stat"><b>0</b><span>Dependencias de pago</span></div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-view="mapa" class="active">🗺️ Mapa</button>
+  <button data-view="conceptos">📚 Conceptos</button>
+  <button data-view="flujos">🔀 Flujos</button>
+  <button data-view="laboratorios">🧪 Laboratorios</button>
+  <button data-view="ejemplos">💻 Ejemplos y docs</button>
+</nav>
+
+<main>
+  <!-- ═══════════ VISTA: MAPA ═══════════ -->
+  <section class="view show" id="view-mapa">
+    <h2 class="sec">Mapa de conceptos</h2>
+    <p class="sub">Cada nodo es un concepto. Haz clic para ver su definición y haz clic en un nodo conectado
+       para navegar por las relaciones. Las flechas muestran la ruta de aprendizaje sugerida.</p>
+    <div class="panel mapwrap">
+      <svg class="map" id="mapaSvg" viewBox="0 0 1140 560" role="img" aria-label="Mapa interactivo de conceptos de IA"></svg>
+      <div class="map-detail" id="mapDetail"></div>
+      <div class="legend">
+        <span><i style="background:#7c5cff"></i>Fundamentos</span>
+        <span><i style="background:#f59e0b"></i>Construcción</span>
+        <span><i style="background:#22d3ee"></i>Sistemas / protocolos</span>
+        <span><i style="background:#94a3b8"></i>Herramientas y ciclo de vida</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ VISTA: CONCEPTOS ═══════════ -->
+  <section class="view" id="view-conceptos">
+    <h2 class="sec">Conceptos clave</h2>
+    <p class="sub">Definición concisa, mini-ejemplo y ruta de aprendizaje para cada pieza. Filtra por nivel de dificultad.</p>
+    <div class="filters" id="filters">
+      <button data-f="todos" class="active">Todos</button>
+      <button data-f="básico">🟢 Básico</button>
+      <button data-f="medio">🟡 Medio</button>
+      <button data-f="avanzado">🔴 Avanzado</button>
+    </div>
+    <div class="grid" id="conceptGrid"></div>
+  </section>
+
+  <!-- ═══════════ VISTA: FLUJOS ═══════════ -->
+  <section class="view" id="view-flujos">
+    <h2 class="sec">Cómo se conecta todo</h2>
+    <p class="sub">Topologías reales de los sistemas de IA. Sigue cada flujo de izquierda a derecha.</p>
+
+    <div class="panel" style="margin-bottom:18px">
+      <h3 style="margin-top:0">1 · Anatomía de una petición a un LLM</h3>
+      <div class="flow">
+        <div class="step"><b>💬 Tu prompt</b><span>Texto en lenguaje natural (+ instrucciones del sistema).</span></div><div class="arrow">→</div>
+        <div class="step"><b>✂️ Tokenizador</b><span>Trocea el texto en tokens que el modelo entiende.</span></div><div class="arrow">→</div>
+        <div class="step"><b>🧠 Transformer</b><span>Atención entre tokens: predice el siguiente token, en bucle.</span></div><div class="arrow">→</div>
+        <div class="step"><b>🎛️ Parámetros</b><span>Temperatura, top-p… controlan la aleatoriedad.</span></div><div class="arrow">→</div>
+        <div class="step"><b>📝 Respuesta</b><span>Tokens decodificados a texto, con streaming opcional.</span></div>
+      </div>
+      <p class="flow-note">Con streaming, el texto llega token a token (SSE). La latencia percibida baja mucho aunque el tiempo total sea el mismo.</p>
+    </div>
+
+    <div class="panel" style="margin-bottom:18px;border-color:#7a5a12">
+      <h3 style="margin-top:0">2 · Pipeline RAG (tus datos + LLM)</h3>
+      <div data-diagrama="rag" style="margin-bottom:14px"></div>
+      <div class="flow">
+        <div class="step"><b>📄 Documentos</b><span>PDFs, Markdown, páginas web…</span></div><div class="arrow">→</div>
+        <div class="step"><b>✂️ Chunking</b><span>Fragmentos de ~300–800 tokens con solape.</span></div><div class="arrow">→</div>
+        <div class="step"><b>🔢 Embeddings</b><span>Cada fragmento → vector numérico.</span></div><div class="arrow">→</div>
+        <div class="step"><b>🗄️ Índice vectorial</b><span>Base vectorial (o búsqueda en memoria en demos).</span></div><div class="arrow">→</div>
+        <div class="step"><b>🔍 Consulta</b><span>La pregunta se vectoriza; top-k vecinos similares.</span></div><div class="arrow">→</div>
+        <div class="step"><b>🧠 LLM + contexto</b><span>Responde usando SOLO esos fragmentos (con citas).</span></div>
+      </div>
+      <p class="flow-note">Fase offline (indexar) ≠ fase online (consultar). La calidad del RAG depende más del chunking y la recuperación que del modelo.</p>
+    </div>
+
+    <div class="panel" style="margin-bottom:18px;border-color:#5b21b6">
+      <h3 style="margin-top:0">3 · Bucle de un agente con herramientas</h3>
+      <div data-diagrama="agente" style="margin-bottom:14px"></div>
+      <div class="flow">
+        <div class="step"><b>🎯 Objetivo</b><span>«Encuentra el vuelo más barato del viernes».</span></div><div class="arrow">→</div>
+        <div class="step"><b>🤔 Planifica</b><span>El LLM decide: «necesito buscar vuelos».</span></div><div class="arrow">→</div>
+        <div class="step"><b>🛠️ Llama una tool</b><span>Invoca <code>buscar_vuelos(…)</code> vía API/función.</span></div><div class="arrow">→</div>
+        <div class="step"><b>👀 Observa</b><span>Resultado de la herramienta vuelve al contexto.</span></div><div class="arrow">→</div>
+        <div class="step"><b>🔁 Repite / ✅ Termina</b><span>Hasta cumplir el objetivo o agotar pasos.</span></div>
+      </div>
+      <p class="flow-note">MCP estandariza cómo se publican esas herramientas; A2A estandariza cómo los agentes se hablan entre sí. Ver ejemplos avanzados.</p>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-top:0">4 · A2A entre agentes (visión general)</h3>
+      <div class="flow">
+        <div class="step"><b>🪪 Agent Card</b><span>El agente B publica capacidades (endpoint, skills).</span></div><div class="arrow">→</div>
+        <div class="step"><b>🔎 Descubrimiento</b><span>El agente A lee la tarjeta (/.well-known/agent.json).</span></div><div class="arrow">→</div>
+        <div class="step"><b>📨 Tarea (Task)</b><span>A envía un mensaje/tarea por HTTP + JSON-RPC.</span></div><div class="arrow">→</div>
+        <div class="step"><b>⚙️ Ejecución</b><span>B trabaja con sus propias tools/datos.</span></div><div class="arrow">→</div>
+        <div class="step"><b>📬 Resultado</b><span>Estado y artefactos de vuelta a A (con streaming).</span></div>
+      </div>
+      <p class="flow-note">Estado del estándar: lanzado por Google en abril de 2025 y donado a la Linux Foundation; la especificación sigue evolucionando — verifica la versión vigente antes de implementar.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════ VISTA: LABORATORIOS ═══════════ -->
+  <section class="view" id="view-laboratorios">
+    <h2 class="sec">Laboratorios (100% locales)</h2>
+    <p class="sub">Nada sale de tu navegador: sin API keys, sin red. Son modelos didácticos, no el modelo real.</p>
+    <div class="filters" id="labTabs"></div>
+    <div class="panel lab">
+      <h3 id="labTitle" style="margin-top:0"></h3>
+      <p id="labDesc" style="color:var(--muted)"></p>
+      <textarea id="labInput" spellcheck="false"></textarea>
+      <div class="out" id="labOut"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ VISTA: EJEMPLOS Y DOCS ═══════════ -->
+  <section class="view" id="view-ejemplos">
+    <h2 class="sec">Código y documentación</h2>
+    <p class="sub">Ejemplos TypeScript ejecutables con Node (sin <code>npm install</code>) y la guía didáctica en Markdown del repositorio.</p>
+
+    <div class="levels">
+      <div class="level">
+        <span class="pill nivel">🟢 Básico</span>
+        <h3>Fundamentos en acción</h3>
+        <p>Qué enseña: qué es un token, cómo se mide la similitud entre embeddings y cómo se estructura un prompt. Por qué importa: es el vocabulario mínimo para todo lo demás.</p>
+        <p class="mono" style="font-size:12.5px;color:#b9f4d8">node ejemplos/basico/01-tokens.ts<br>node ejemplos/basico/02-similitud.ts<br>node ejemplos/basico/03-prompt.ts</p>
+      </div>
+      <div class="level">
+        <span class="pill nivel">🟡 Medio</span>
+        <h3>RAG y clientes reales</h3>
+        <p>Qué enseña: chunking, índice vectorial en memoria, pipeline RAG completo y el patrón cliente/proveedor para APIs tipo chat. Por qué importa: es la arquitectura de producto más común.</p>
+        <p class="mono" style="font-size:12.5px;color:#b9f4d8">node ejemplos/medio/01-chunking.ts<br>node ejemplos/medio/02-rag-en-memoria.ts<br>node ejemplos/medio/03-cliente-api.ts</p>
+      </div>
+      <div class="level">
+        <span class="pill nivel">🔴 Avanzado</span>
+        <h3>Agentes, MCP y A2A</h3>
+        <p>Qué enseña: bucle de agente con tools simuladas, cómo se publica un servidor MCP conceptual y el intercambio A2A con Agent Cards. Por qué importa: hacia dónde va la interoperabilidad de agentes.</p>
+        <p class="mono" style="font-size:12.5px;color:#b9f4d8">node ejemplos/avanzado/01-agente-herramientas.ts<br>node ejemplos/avanzado/02-mcp-conceptual.ts<br>node ejemplos/avanzado/03-a2a-agentes.ts</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-top:0">📖 Guía didáctica (Markdown)</h3>
+      <table class="docs"><thead><tr><th>Documento</th><th>Ruta en el repo</th></tr></thead>
+      <tbody id="docsTable"></tbody></table>
+      <p class="flow-note">En GitHub Pages, los .md se sirven como texto plano. Para leerlos con formato, ábrelos en el repo de GitHub (se renderizan automáticamente) o usa un visor Markdown local.</p>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <h3 style="margin-top:0">🚀 Ruta rápida (30 minutos)</h3>
+      <div class="flow">
+        <div class="step"><b>1 · Tokens</b><span>Laboratorio de tokens (5 min).</span></div><div class="arrow">→</div>
+        <div class="step"><b>2 · Mapa</b><span>Recorre el mapa de arriba a abajo (5 min).</span></div><div class="arrow">→</div>
+        <div class="step"><b>3 · RAG</b><span>Ejecuta el RAG en memoria (10 min).</span></div><div class="arrow">→</div>
+        <div class="step"><b>4 · Agente</b><span>Corre el agente con herramientas (10 min).</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  IA Lab Interactivo · Proyecto educativo autocontenido · Sin backend, sin claves, sin costes ·
+  <a href="https://github.com/MrCastilloF/ia-lab-interactivo" target="_blank" rel="noopener">Repositorio en GitHub</a>
+</footer>
+
+<script src="assets/diagramas-inline.js"></script>
+<script src="assets/conceptos.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
